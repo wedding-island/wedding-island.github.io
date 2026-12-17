@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>婚禮故事島：用 AI 籌備婚禮</title>
+<meta name="description" content="一條石板路，從你們的故事走到婚禮當天。十一站，阿狗帶路。">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#FBF6EE">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="婚禮故事島">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="婚禮故事島：用 AI 籌備婚禮">
+<meta property="og:description" content="一條石板路，從你們的故事走到婚禮當天。十一站，阿狗帶路。">
+<meta property="og:url" content="https://wedding-island.github.io/">
+<meta property="og:image" content="https://wedding-island.github.io/assets/images/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/dog.png">
+<style>
+@font-face{font-family:Iansui;src:url(assets/fonts/iansui.woff2) format("woff2");font-display:swap}
+:root{--ink:#5C4433;--soft:#75604D;--link:#9A5238;--acc:#C97B5E;--paper:#FBF6EE;--tan:#E5D5BF;--blush:#F3D6CB;--butter:#F5E6BE;--hand:Iansui,"Noto Sans TC","Microsoft JhengHei",sans-serif;color-scheme:light}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;background:var(--paper)}
+body{color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:fixed;left:0;right:0;top:0;padding:max(18px,env(safe-area-inset-top)) 20px 0;pointer-events:none;transition:opacity .4s}
+h1{margin:0;font:400 clamp(34px,9vw,58px)/1.15 var(--hand)}header p{margin:4px 0 0;font-size:16px;max-width:22em}
+.tour header{opacity:0}
+.nav{position:fixed;right:16px;top:max(16px,env(safe-area-inset-top));display:flex;gap:8px;z-index:4}
+.nav button,.btns button,#start,#close{min-height:44px;border:1px solid var(--tan);background:#fff;border-radius:999px;padding:6px 16px}
+#all{display:none}.tour #all{display:block}
+#start{position:fixed;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;white-space:nowrap}
+#start,.btns .main{background:var(--link);border-color:var(--link);color:#fff;font-weight:700}#start{font-size:18px;padding:10px 28px}
+.tour #start{display:none}
+#labs{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.lab{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:6px;border:1px solid var(--tan);background:#FFFDF8;border-radius:999px;padding:2px 10px 2px 3px;font-size:14px;white-space:nowrap;min-height:30px;will-change:transform}
+.lab i{font-style:normal;font-weight:700;font-size:13px;width:24px;height:24px;border-radius:50%;background:var(--link);color:#fff;display:grid;place-items:center}
+.lab.now{border-color:var(--link);z-index:2}
+#panel{display:none;position:fixed;z-index:3;background:#FFFDF8;border:1px solid var(--tan);box-shadow:0 8px 30px rgb(92 68 51/.16)}
+.tour #panel{display:block}
+#panel::before{content:"";position:absolute;top:-9px;left:24px;width:84px;height:18px;background:var(--blush)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--soft)}.when{background:linear-gradient(transparent 45%,var(--butter) 45%);color:var(--ink);padding:0 4px}
+#panel h2{margin:6px 0 2px;font:400 30px/1.25 var(--hand)}#panel p{margin:0}#panel .uses{display:inline-block;margin-top:6px;font-size:14px;padding:1px 10px;border-radius:4px;background:var(--blush)}
+#panel ul{list-style:none;margin:10px 0 0;padding:0;border-top:1px solid var(--tan)}#panel li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--tan);font-size:15px}
+em{font-style:normal;font-size:13px;border-radius:4px;padding:0 7px;border:1px solid var(--soft);align-self:center;white-space:nowrap}em.中等{background:var(--butter);border-color:var(--butter)}em.較難{background:var(--blush);border-color:var(--blush)}
+.btns{display:flex;gap:8px;margin-top:14px}.btns .main{margin-left:auto}
+#toast{position:fixed;left:50%;top:76px;transform:translate(-50%,-8px);background:var(--ink);color:#fff;border-radius:10px;padding:10px 18px;opacity:0;transition:.25s;pointer-events:none;z-index:6;width:max-content;max-width:90vw}#toast.on{opacity:1;transform:translate(-50%,0)}
+dialog{border:1px solid var(--tan);border-radius:12px;background:var(--paper);color:var(--ink);width:min(560px,calc(100vw - 24px));max-height:86vh;padding:18px}dialog::backdrop{background:rgb(92 68 51/.35)}
+.dh{display:flex;gap:8px;position:sticky;top:-18px;background:var(--paper);padding:4px 0 10px}#q{flex:1;min-width:0;height:44px;font:inherit;border:1px solid var(--tan);border-radius:10px;padding:0 12px;background:#fff;color:var(--ink)}
+#items a{display:grid;color:inherit;text-decoration:none;grid-template-columns:1fr auto;width:100%;text-align:left;background:#fff;border:1px solid var(--tan);border-radius:8px;padding:10px 12px;margin-bottom:8px}#items small{grid-column:1/-1;font-size:14px;color:var(--soft)}
+#panel li a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.btns a{min-height:44px;border:1px solid var(--tan);background:#fff;border-radius:999px;padding:6px 16px;display:inline-flex;align-items:center;color:inherit;text-decoration:none}
+.lvs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.lvs button{min-height:38px;border:1px solid var(--tan);background:#fff;border-radius:999px;padding:2px 14px;font-size:15px}.lvs button[aria-pressed=true]{background:var(--link);border-color:var(--link);color:#fff}
+#more{border-top:1px solid var(--tan);margin-top:14px;padding-top:10px}#more a{display:block;color:var(--link);padding:8px 2px;font-size:16px}
+.credit{font-size:13px;color:var(--soft);margin:14px 0 0;text-align:center}
+#items p{margin:6px 0 10px}
+#cover{position:fixed;inset:0;z-index:20;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper);background-image:linear-gradient(rgb(201 123 94/.07) 1px,transparent 1px),linear-gradient(90deg,rgb(201 123 94/.07) 1px,transparent 1px);background-size:24px 24px;transition:opacity .45s,visibility .45s}
+.nocover #cover,#cover.off{opacity:0;visibility:hidden;pointer-events:none}.nocover #cover{transition:none}
+.cv{position:relative;max-width:600px;margin:0 auto;padding:max(34px,env(safe-area-inset-top)) 22px max(40px,env(safe-area-inset-bottom));font-size:17px;line-height:1.85}
+.kick{margin:14px 0 0;font-size:16px;color:var(--soft);letter-spacing:.08em}
+.by{margin:0;font:italic 18px/1.4 "Playfair Display",Georgia,serif;color:var(--acc)}
+#cover h1{font-size:clamp(34px,9.4vw,54px);line-height:1.25;margin:2px 0 8px;padding-right:70px}
+.sub{display:inline-block;margin:0 0 18px;font-size:16px;padding:1px 12px;border-radius:4px;background:var(--blush)}
+.cdog{position:absolute;right:20px;top:max(30px,env(safe-area-inset-top));width:84px;height:auto;transform:rotate(4deg);filter:drop-shadow(0 4px 6px rgb(92 68 51/.18))}
+.cv p{margin:0 0 14px}.cv h2{font:400 24px/1.4 var(--hand);margin:26px 0 8px}
+.cv ol{padding-left:1.5em;margin:0 0 14px}.cv li::marker{color:var(--acc);font-weight:700}
+.cv a{color:var(--link);text-underline-offset:3px}
+.cv code{background:#fff;border:1px solid var(--tan);border-radius:4px;padding:0 4px;font-family:inherit}.cv mark{background:var(--blush);color:#7E3F28;font-weight:700}
+.cv strong{background:linear-gradient(transparent 62%,var(--butter) 62%)}
+.cv .note{margin:18px 0;padding:12px 16px;border-radius:10px;background:var(--butter);border-left:5px solid #D8B75F}.cv .note p{margin:0}.cv .nl{display:block;font-weight:700;font-size:15px}
+.films ul{list-style:none;padding:0;margin:0 0 6px;display:grid;gap:10px;grid-template-columns:1fr 1fr}.films a{display:block;background:#fff;border:1px solid var(--tan);border-radius:10px;padding:10px 14px;text-decoration:none;color:var(--ink);box-shadow:3px 4px 0 var(--butter)}
+.films b{display:block;font:400 20px/1.4 var(--hand)}.films span{display:block;font-size:12px;color:var(--soft);overflow-wrap:anywhere;line-height:1.5}
+.cbtn{position:sticky;bottom:0;display:flex;gap:10px;padding:14px 0 max(4px,env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--paper) 30%)}
+.cbtn button{flex:1;min-height:50px;border-radius:999px;border:1px solid var(--tan);background:#fff;font-size:17px}.cbtn #enter{background:var(--link);border-color:var(--link);color:#fff;font-weight:700}
+#more button{display:block;background:none;border:0;padding:8px 2px;color:var(--link);text-decoration:underline;text-underline-offset:3px;font-size:16px}
+@font-face{font-family:"Playfair Display";font-style:italic;src:url(assets/fonts/playfair-italic.woff2) format("woff2");font-display:swap}
+@media(prefers-reduced-motion:reduce){#cover{transition:none}}
+.no3d #c,.no3d #labs,.no3d #start,.no3d #all{display:none}.no3d{overflow:auto}
+noscript nav{position:fixed;inset:auto 0 0;max-height:70vh;overflow:auto;background:var(--paper);border-top:1px solid var(--tan);padding:14px 20px}noscript ol{margin:0;padding-left:1.4em;columns:2}noscript a{color:var(--link);line-height:2.2}
+@media(max-width:819px){#panel{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));border-radius:12px;padding:18px 16px 14px}
+ body:not(.tour) .lab{padding:2px}body:not(.tour) .lab span{display:none}.tour .lab:not(.now) span{display:none}.tour .lab:not(.now){padding:2px}header{padding-right:110px}}
+@media(min-width:820px){header{padding:34px 44px 0}header p{font-size:18px}#panel{right:28px;bottom:28px;width:380px;border-radius:12px;padding:24px 22px 18px}.nav{right:28px;top:28px}}
+</style></head><body>
+<script>try{if(location.hash||window.START_HASH||localStorage.getItem('isle-seen'))document.documentElement.classList.add('nocover')}catch(e){}</script>
+<section id="cover" aria-labelledby="cover-t"><div class="cv">
+<p class="by">Eric &amp; Sara｜2026.12.12</p>
+<p class="kick">用 AI 籌備婚禮</p>
+<h1 id="cover-t">用一段故事，<br>串起你們的婚禮</h1><p class="sub">一個新郎和 AI 的備婚紀錄</p>
+<img class="cdog" src="assets/dog.png" alt="" width="96" height="129">
+<p>我們的婚禮是從一份故事開始的。先把兩個人怎麼認識、一起做過什麼寫下來，再把它變成喜帖、影片和現場的搶答。</p>
+<p>這些都是跟 AI 一起做的，連 LINE 官方帳號和座位表也是。我把做法整理成步驟，你不需要會寫程式，會打字聊天就能開始。</p>
+<div class="films"><p>先看看成品：</p><ul><li><a href="https://youtu.be/XqNxymjE6LY" target="_blank" rel="noopener"><b>開場影片</b><span>https://youtu.be/XqNxymjE6LY</span></a></li><li><a href="https://youtu.be/TmznYw-ItdA" target="_blank" rel="noopener"><b>交往影片</b><span>https://youtu.be/TmznYw-ItdA</span></a></li></ul></div>
+<h2>這份教學怎麼用</h2>
+<ol><li>先做<a href="guide/tools/">第 1 章</a>，把工具準備好。</li><li>看<a href="guide/talk/">第 2 章</a>，學怎麼跟 AI 說話。</li><li>做<a href="guide/story/">第 3 章</a>，把你們的故事寫好，後面都會用到。</li><li>之後想做哪一樣，就跳到那一章。</li></ol>
+<p>看到有「複製」按鈕的方框，整段複製貼給 AI，再把 <code><mark>&lt;⋯&gt;</mark></code> 的地方換成你們的資料就好。</p>
+<aside class="note tip"><b class="nl">小提醒</b><p>時間不多的話，先做<strong>婚禮總表</strong>和<strong>座位表</strong>。這兩樣最簡單，馬上用得到。</p></aside>
+<div class="cbtn"><button type="button" id="enter">進到婚禮故事島</button><button type="button" id="cfind">直接找教學</button></div>
+</div></section>
+<canvas id="c" role="img" aria-label="婚禮故事島，阿狗沿著石板路走過十一站"></canvas>
+<header><h1>婚禮故事島</h1><p>一條石板路，從你們的故事走到婚禮當天。十一站，阿狗帶路。</p></header>
+<div id="labs"></div>
+<div class="nav"><button id="all">看全島</button><button id="find">找教學</button></div>
+<button id="start">跟阿狗出發</button>
+<section id="panel" aria-live="polite"></section>
+<dialog id="list" aria-label="找教學"><div class="dh"><input id="q" type="search" placeholder="搜尋：喜帖、座位、停車" aria-label="搜尋教學"><button id="close">關閉</button></div>
+<div class="lvs" role="group" aria-label="難度"><button type="button" data-lv="" aria-pressed="true">全部</button><button type="button" data-lv="簡單" aria-pressed="false">簡單</button><button type="button" data-lv="中等" aria-pressed="false">中等</button><button type="button" data-lv="較難" aria-pressed="false">較難</button></div>
+<div id="items"></div><div id="more"></div><p class="credit">靈感來自 HEART 政策島</p></dialog>
+<noscript><style>html,body{overflow:auto;height:auto}#cover{position:static}.cbtn{display:none}noscript nav{position:static}</style><nav aria-label="所有教學"><ol><li><a href="guide/tools/">1. 準備工具</a></li><li><a href="guide/talk/">2. 怎麼跟 AI 說，它才做得好</a></li><li><a href="guide/story/">3. 先寫你們的故事</a></li><li><a href="guide/list/">4. 婚禮總表</a></li><li><a href="guide/photos/">5. 挑婚紗照</a></li><li><a href="guide/invitation/">6. 電子喜帖</a></li><li><a href="guide/line/">7. LINE 官方帳號</a></li><li><a href="guide/video/">8. 開場影片和交往影片</a></li><li><a href="guide/seating/">9. 座位表</a></li><li><a href="guide/show/">10. 音樂、搶答、給主持人的資料</a></li><li><a href="guide/final/">11. 婚禮前一週</a></li><li><a href="guide/when/">12. 什麼時候開始做</a></li><li><a href="guide/faq/">13. 常見問題</a></li></ol></nav></noscript>
+<div id="toast" role="status"></div>
+<script>window.DOG="assets/dog.png";window.EXTRA=[{"n": 12, "h": "什麼時候開始做", "l": "guide/when/"}, {"n": 13, "h": "常見問題", "l": "guide/faq/"}];</script>
+<script src="assets/island.js" defer></script>
+</body></html>
