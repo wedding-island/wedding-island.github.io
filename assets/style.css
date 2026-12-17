@@ -130,8 +130,7 @@ pre.plain code{border:0;background:none;padding:0}
 }
 
 /* 截圖：拍立得 */
-.shot{margin:18px auto 24px;max-width:560px;background:#fff;padding:10px 10px 6px;border:1px solid var(--tan);box-shadow:0 6px 18px rgb(92 68 51/.12);transform:rotate(-.8deg)}
-.shot:nth-of-type(2n){transform:rotate(.7deg)}
+.shot{margin:18px auto 24px;max-width:560px;background:#fff;padding:10px 10px 6px;border:1px solid var(--tan);box-shadow:0 6px 18px rgb(92 68 51/.12)}
 .shot .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
 .shot img{display:block;width:100%;height:auto}
 .shot figcaption{font-size:15px;color:var(--soft);text-align:center;padding:6px 4px 2px;line-height:1.5}
